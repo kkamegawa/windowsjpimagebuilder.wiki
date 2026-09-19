@@ -89,8 +89,13 @@ install a display language on Windows Server. The script wraps it so that it:
    Demand source is reachable, and restores the original `NoAutoUpdate` value in a
    `finally` block. `Initialize-VM.ps1` is therefore left untouched and its checksum
    stays valid in all four templates;
-2. runs `Install-Language` in a background job bounded by `-TimeoutMinutes`
-   (default 25), so a stuck download can no longer consume the whole build budget;
+2. derives one deadline from `-TimeoutMinutes` (default 25) that covers the whole step:
+   `Install-Language` and every `Add-WindowsCapability` retry run under the remaining
+   time, and the retry loop stops once the deadline is exhausted, so no single download
+   can consume the build budget. The operations run in a child Windows PowerShell
+   process rather than a background job, because the job infrastructure is unavailable
+   when the host runs in a restricted language mode, and a child process can be killed
+   outright when the deadline is reached;
 3. reports every ja-JP and und-JPAN capability as `Installed` or `NotPresent` and
    retries the missing ones individually with `Add-WindowsCapability`, so the log names
    the component that failed;

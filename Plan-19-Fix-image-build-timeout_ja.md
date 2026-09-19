@@ -87,8 +87,12 @@ Windows Server 2019 および 2022 にも提供されるためです。
    ようにし、`finally` ブロックで元の `NoAutoUpdate` の値を復元する。これにより
    `Initialize-VM.ps1` は無改変のままとなり、4テンプレートのチェックサムも有効なまま
    維持される。
-2. `Install-Language` を `-TimeoutMinutes` (既定25分) で上限を設けたバックグラウンド
-   ジョブとして実行し、ダウンロードが停滞してもビルド全体の予算を消費しないようにする。
+2. `-TimeoutMinutes` (既定25分) から工程全体を覆う単一の期限を導出する。
+   `Install-Language` と各 `Add-WindowsCapability` のリトライはいずれも残り時間の範囲で
+   実行され、期限を使い切った時点でリトライを打ち切る。これにより個々のダウンロードが
+   ビルド全体の予算を消費することはない。実行はバックグラウンドジョブではなく子の
+   Windows PowerShell プロセスで行う。ホストが制限付き言語モードで動作する場合ジョブ
+   基盤が利用できないことと、期限到達時に子プロセスなら確実に終了させられるためである。
 3. ja-JP および und-JPAN の各 capability を `Installed` / `NotPresent` として出力し、
    不足分を `Add-WindowsCapability` で個別に再試行して、失敗したコンポーネント名を
    ログに残す。
