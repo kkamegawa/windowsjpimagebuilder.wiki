@@ -2,7 +2,7 @@
 
 - Issue: [#19](https://github.com/kkamegawa/windowsjpimagebuilder/issues/19)
 - Pull request: [#20](https://github.com/kkamegawa/windowsjpimagebuilder/pull/20)
-- Japanese version: [Plan 19 Fix image build timeout ja](Plan-19-Fix-image-build-timeout_ja)
+- Japanese version: [Plan 19 Fix image build timeout ja](https://github.com/kkamegawa/windowsjpimagebuilder/wiki/Plan-19-Fix-image-build-timeout_ja)
 
 ## Background
 
